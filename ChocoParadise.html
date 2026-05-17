@@ -1,0 +1,751 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choco Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!---------------------------------- Foundation CSS/Bootstrap ---------------------------------->
+
+  <style>
+    :root {
+      --bg: #2d1a0b;
+      --surface: #3e2718;
+      --surface-soft: #5a3b27;
+      --cream: #f9e2c8;
+      --pink: #f6b6a9;
+      --accent: #ffd8a6;
+      --text: #fff8f2;
+      --muted: #d8c3b3;
+      font-family: "Poppins", "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255,216,166,0.2), transparent 35%),
+                  linear-gradient(180deg, #3a2313 0%, #1c0f09 100%);
+      color: var(--text);
+    }
+
+    header {
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      background: rgba(25, 14, 7, 0.88);
+      backdrop-filter: blur(18px);
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fddfa3, #b36b3d 55%, #6b3c26 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16);
+      position: relative;
+    }
+
+    .logo-image {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      display: block;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #fff1cc;
+    }
+
+    .logo-mark::before {
+      width: 16px;
+      height: 16px;
+      top: 10px;
+      left: 12px;
+      opacity: 0.95;
+    }
+
+    .logo-mark::after {
+      width: 12px;
+      height: 12px;
+      bottom: 10px;
+      right: 10px;
+      background: #ffd8a6;
+      opacity: 0.9;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.96rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 24px;
+      padding: 48px 0 32px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f7c27b;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: linear-gradient(90deg, #ffd8a6, #f6b6a9);
+      border-radius: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 4vw, 4.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      color: #fff;
+    }
+
+    p.lead {
+      margin: 20px 0 0;
+      max-width: 42rem;
+      line-height: 1.8;
+      color: #e8d4c5;
+      font-size: 1.08rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      margin-top: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .button,
+    .button-secondary {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #ffd8a6, #f6b6a9);
+      color: #2a1302;
+      box-shadow: 0 18px 32px rgba(0,0,0,0.17);
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent 55%),
+                  url('') center/cover no-repeat;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 32px 80px rgba(0,0,0,0.25);
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,216,166,0.65), rgba(255,216,166,0) 65%);
+      top: -40px;
+      right: -80px;
+    }
+
+    .hero-card {
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+      width: min(100%, 520px);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      z-index: 1;
+    }
+
+    .hero-card strong {
+      display: block;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .hero-card h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #e7d9cd;
+      line-height: 1.75;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .products,
+    .features {
+      display: grid;
+      gap: 24px;
+    }
+
+    .product-card,
+    .feature-card,
+    .summary-panel {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+    }
+
+    .product-card p {
+      margin: 0 0 16px;
+      line-height: 1.75;
+      color: #d8c3b3;
+    }
+
+    .product-price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .product-price span {
+      color: #f6b6a9;
+      font-size: 1.25rem;
+    }
+
+    .feature-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .customizer {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(300px, 1.3fr) 1fr;
+    }
+
+    .panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .option-group {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .option-group h3 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-list label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .option-list input[type="radio"],
+    .option-list input[type="checkbox"] {
+      accent-color: #f6b6a9;
+    }
+
+    .option-list input:checked + span {
+      color: #fff;
+    }
+
+    .option-list input:checked {
+      border-color: #f6b6a9;
+      background: rgba(246,182,169,0.18);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      color: #e3d0c1;
+      font-size: 0.98rem;
+    }
+
+    .summary-panel {
+      position: sticky;
+      top: 104px;
+      align-self: start;
+    }
+
+    .summary-panel h3 {
+      margin: 0 0 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: #dbc9b6;
+      margin-bottom: 12px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 14px;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .author-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .author-avatar {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.18);
+      margin: 0 auto 12px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .author-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .author-role {
+      margin: 0;
+      color: #d8c3b3;
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      color: #b9a08c;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .customizer,
+      .section-heading {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-panel {
+        position: static;
+      }
+    }
+
+<!---------------------------------- Logo and options ---------------------------------->
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="CP logo.jpg" alt="Choco Paradise logo" class="logo-image" />
+      <div>
+        <div>Choco Paradise</div>
+        <small style="color: var(--muted); font-size:0.78rem;">Sweet moments, made personal</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#products">Menu</a>
+      <a href="#customize">Customize</a>
+      <a href="#why">Authors</a>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Desserts Reimagined</div>
+        <h1>Welcome to Choco Paradise - your cozy destination for chocolate bliss.</h1>
+        <p class="lead">Discover a warm chocolate-themed experience made for students and dessert lovers. Personalize your favorite treats, choose toppings, and enjoy affordable indulgence that feels playful, comforting, and delicious.</p>
+        <div class="hero-cta">
+          <a class="button" href="#customize">Start customizing</a>
+          <a class="button-secondary" href="#why">Why Choco Paradise?</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <strong>Featured combo</strong>
+          <h2>ChocoPuff + Milky Choco</h2>
+          <ul>
+            <li>Sweet puff dough topped with melted milk chocolate</li>
+            <li>Cooling creamy milkshake with chocolate swirls</li>
+            <li>Choose dreamy toppings like marshmallow, sprinkles, and caramel drizzle</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-heading">
+        <h2>Our chocolate treats</h2>
+        <p style="color:#d3bb9f;">Designed for personalization, flavor, and easy ordering.</p>
+      </div>
+      <div class="product-grid products">
+        <article class="product-card">
+          <h3>ChocoPuff</h3>
+          <p>Fluffy dessert puffs drenched in rich chocolate glaze and decorated with your favorite toppings.</p>
+          <div class="product-price">₱<span>80</span></div>
+        </article>
+        <article class="product-card">
+          <h3>Milky Choco</h3>
+          <p>Creamy milk-based chocolate drink with crunchy chocolate drops, perfect for any cozy study break.</p>
+          <div class="product-price">₱<span>90</span></div>
+        </article>
+        <article class="product-card">
+          <h3>Choco Duo</h3>
+          <p>Choose both ChocoPuff and Milky Choco together for a sweet pairing that's made to share.</p>
+          <div class="product-price">₱<span>160</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="customize" class="customizer">
+      <div class="panel">
+        <div class="section-heading">
+          <h2>Customize your dessert</h2>
+          <p style="color:#d3bb9f;">Pick a base, choose flavors, and add toppings to make every order yours.</p>
+        </div>
+
+        <div class="option-group">
+          <h3>Choose your base</h3>
+          <div class="option-list">
+            <label>
+              <input type="radio" name="base" value="chocopuff" checked />
+              <span class="option-label">ChocoPuff <strong>₱80</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="base" value="milky" />
+              <span class="option-label">Milky Choco <strong>₱90</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="base" value="duo" />
+              <span class="option-label">Choco Duo <strong>₱160</strong></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <h3>Select a flavor</h3>
+          <div class="option-list">
+            <label>
+              <input type="radio" name="flavor" value="classic" checked />
+              <span class="option-label">Classic Chocolate <strong>₱0</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="flavor" value="caramel" />
+              <span class="option-label">Caramel Swirl <strong>+₱10</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="flavor" value="strawberry" />
+              <span class="option-label">Strawberry Bliss <strong>+₱10</strong></span>
+            </label>
+            <label>
+              <input type="radio" name="flavor" value="mint" />
+              <span class="option-label">Mint Choco <strong>+₱10</strong></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <h3>Top it off</h3>
+          <div class="option-list">
+            <label>
+              <input type="checkbox" name="topping" value="marshmallow" />
+              <span class="option-label">Marshmallow <strong>+₱10</strong></span>
+            </label>
+            <label>
+              <input type="checkbox" name="topping" value="chocodrops" />
+              <span class="option-label">Chocolate Drops <strong>+₱10</strong></span>
+            </label>
+            <label>
+              <input type="checkbox" name="topping" value="nuts" />
+              <span class="option-label">Crunchy Nuts <strong>+₱15</strong></span>
+            </label>
+            <label>
+              <input type="checkbox" name="topping" value="caramel" />
+              <span class="option-label">Extra Caramel <strong>+₱15</strong></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-panel">
+        <h3>Order summary</h3>
+        <div class="summary-line"><span>Base</span><strong id="selected-base">ChocoPuff</strong></div>
+        <div class="summary-line"><span>Flavor</span><strong id="selected-flavor">Classic Chocolate</strong></div>
+        <div id="selected-toppings" class="summary-line"><span>Toppings</span><strong>Marshmallow, Chocolate Drops</strong></div>
+        <div class="summary-line"><span>Price breakdown</span></div>
+        <div class="summary-line"><span>Base cost</span><strong id="price-base">₱80</strong></div>
+        <div class="summary-line"><span>Flavor cost</span><strong id="price-flavor">₱0</strong></div>
+        <div class="summary-line"><span>Toppings</span><strong id="price-toppings">₱20</strong></div>
+        <div class="total-line"><span>Total</span><strong id="price-total">₱100</strong></div>
+        <button class="button" style="width:100%; margin-top:18px;">Place mock order</button>
+      </aside>
+    </section>
+
+    <section id="why">
+      <div class="section-heading">
+        <h2>What makes us different</h2>
+        <p style="color:#d3bb9f;">Personalization, student-friendly pricing, and interactive ordering create a memorable dessert experience.</p>
+      </div>
+      <div class="product-grid features">
+        <article class="feature-card">
+          <h3>Interactive dessert builder</h3>
+          <p>More than a menu, customers create their own chocolate treat with toppings, flavors, and add-ons.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Student-friendly convenience</h3>
+          <p>Clear pricing, easy options, and a fun layout built for quick decisions and on-the-go cravings.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Warm chocolate brand</h3>
+          <p>The design is cozy, sweet, and memorable, with rich chocolate tones and playful dessert visuals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="authors-section">
+      <div class="section-heading">
+        <h2>Authors</h2>
+        <p style="color:#d3bb9f;">Bachelor of Science in Information Systems - 2 A</p>
+      </div>
+      <div class="authors-grid">
+        <article class="author-card">
+          <img src="Jelly.png" alt="Rienjel John D Lantaca" class="author-avatar" />
+          <p class="author-name">Rienjel John D Lantaca</p>
+          <p class="author-role">CSS/BOOTSTRAP</p>
+        </article>
+        <article class="author-card">
+          <img src="Ian.png" alt="Ian B. Icayan" class="author-avatar" />
+          <p class="author-name">Ian B. Icayan</p>
+          <p class="author-role">HTML/WRITER</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Choco Paradise • A Final Project for IS104, Requirements</p>
+  </footer>
+
+<!---------------------------------- script/field ---------------------------------->
+
+  <script>
+    const baseOptions = {
+      chocopuff: { label: 'ChocoPuff', price: 80 },
+      milky: { label: 'Milky Choco', price: 90 },
+      duo: { label: 'Choco Duo', price: 160 }
+    };
+
+    const flavorOptions = {
+      classic: { label: 'Classic Chocolate', price: 0 },
+      caramel: { label: 'Caramel Swirl', price: 10 },
+      strawberry: { label: 'Strawberry Bliss', price: 10 },
+      mint: { label: 'Mint Choco', price: 10 }
+    };
+
+    const toppingOptions = {
+      marshmallow: { label: 'Marshmallow', price: 10 },
+      chocodrops: { label: 'Chocolate Drops', price: 10 },
+      nuts: { label: 'Crunchy Nuts', price: 15 },
+      caramel: { label: 'Extra Caramel', price: 15 }
+    };
+
+    const baseRadios = document.querySelectorAll('input[name="base"]');
+    const flavorRadios = document.querySelectorAll('input[name="flavor"]');
+    const toppingCheckboxes = document.querySelectorAll('input[name="topping"]');
+
+    const fields = {
+      selectedBase: document.getElementById('selected-base'),
+      selectedFlavor: document.getElementById('selected-flavor'),
+      selectedToppings: document.getElementById('selected-toppings'),
+      priceBase: document.getElementById('price-base'),
+      priceFlavor: document.getElementById('price-flavor'),
+      priceToppings: document.getElementById('price-toppings'),
+      priceTotal: document.getElementById('price-total')
+    };
+
+    function formatPrice(value) {
+      return `₱${value}`;
+    }
+
+    function updateSummary() {
+      const selectedBase = document.querySelector('input[name="base"]:checked').value;
+      const selectedFlavor = document.querySelector('input[name="flavor"]:checked').value;
+      const selectedToppings = Array.from(toppingCheckboxes)
+        .filter(input => input.checked)
+        .map(input => toppingOptions[input.value].label);
+
+      const basePrice = baseOptions[selectedBase].price;
+      const flavorPrice = flavorOptions[selectedFlavor].price;
+      const toppingsPrice = Array.from(toppingCheckboxes)
+        .filter(input => input.checked)
+        .reduce((sum, input) => sum + toppingOptions[input.value].price, 0);
+
+      const total = basePrice + flavorPrice + toppingsPrice;
+
+      fields.selectedBase.textContent = baseOptions[selectedBase].label;
+      fields.selectedFlavor.textContent = flavorOptions[selectedFlavor].label;
+      fields.selectedToppings.querySelector('strong').textContent = selectedToppings.length ? selectedToppings.join(', ') : 'No toppings selected';
+      fields.priceBase.textContent = formatPrice(basePrice);
+      fields.priceFlavor.textContent = formatPrice(flavorPrice);
+      fields.priceToppings.textContent = formatPrice(toppingsPrice);
+      fields.priceTotal.textContent = formatPrice(total);
+    }
+
+    baseRadios.forEach(input => input.addEventListener('change', updateSummary));
+    flavorRadios.forEach(input => input.addEventListener('change', updateSummary));
+    toppingCheckboxes.forEach(input => input.addEventListener('change', updateSummary));
+
+    updateSummary();
+  </script>
+</body>
+</html>
+
+<!--na adjust ko man du mga conflict sa code-->
+<!--Tapos run du CSS ag Bootstrapping yan pa delete lang ra before ipass sa folder-->
+<!--wa naman iayos ok naman yung design-->
